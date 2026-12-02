@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -599,6 +599,58 @@
                 </select>
                 <p id="practiceTargetHelp" style="color:#666;margin-top:-8px;">Example: ×7 gives you the 7 multiplication facts.</p>
             </div>
+
+<label for="practiceSecondMin">
+    Minimum Number
+</label>
+<input
+    type="number"
+    id="practiceSecondMin"
+    value="0"
+    min="0"
+>
+
+<label for="practiceSecondMax">
+    Maximum Number
+</label>
+<input
+    type="number"
+    id="practiceSecondMax"
+    value="20"
+    min="0"
+>
+
+<p style="color:#666; margin-top:-8px; margin-bottom:15px;">
+    The Practice Number stays the same. The Minimum and Maximum Numbers determine the other number used in addition, subtraction,
+    and multiplication facts. For example, if you picked Addition, the Practice Number is 7,
+    and the range is 3-5, you will practice 7 + 3, 7 + 4, and 7 + 5.  
+        <br><br>
+    For division, the Practice Number is the divisor. The Minimum and Maximum Numbers determine the quotients.  For example, if
+    the Practice Number is 7 and the range is 1-3, you will
+    practice 21 ÷ 7, 14 ÷ 7, and 7 ÷ 7. 
+</p>
+
+<div id="practiceDividendArea" class="hidden">
+    <label for="practiceDividendMin">
+        Minimum Dividend
+    </label>
+    <input
+        type="number"
+        id="practiceDividendMin"
+        value="0"
+        min="0"
+    >
+
+    <label for="practiceDividendMax">
+        Maximum Dividend
+    </label>
+    <input
+        type="number"
+        id="practiceDividendMax"
+        value="144"
+        min="0"
+    >
+</div>
 
             <h3>Answer Type</h3>
             <label for="practiceAnswerType">What types of answers should be included?</label>
@@ -1645,10 +1697,20 @@ function backToAssessmentSetup() {
 function updatePracticeTargetOptions() {
     const operation = document.getElementById("practiceOperation").value;
     const area = document.getElementById("practiceTargetArea");
+    const rangeHelp = area.parentElement.querySelector("p:not(#practiceTargetHelp)");
+
     if (operation === "mixed") {
         area.classList.add("hidden");
+        if (rangeHelp) {
+            rangeHelp.innerHTML = `
+                In <strong>Mixed Facts</strong>, the Minimum and Maximum Numbers determine the range of numbers used in addition, subtraction, and multiplication problems.
+                <br><br>
+                For division problems in Mixed Facts, divisors from 1–12 are used, and the Minimum and Maximum Numbers determine the range of quotients.
+            `;
+        }
         return;
     }
+
     area.classList.remove("hidden");
     const help = document.getElementById("practiceTargetHelp");
     const symbol = {"+":"+", "-":"−", "*":"×", "/":"÷"}[operation];
@@ -1656,6 +1718,18 @@ function updatePracticeTargetOptions() {
         ? `Example: ÷7 gives you division facts with 7 as the divisor.`
         : `Example: ${symbol}7 gives you the 7 ${operation === "*" ? "multiplication" : operation === "+" ? "addition" : "subtraction"} facts.`;
     help.textContent = text;
+
+    if (rangeHelp) {
+        rangeHelp.innerHTML = `
+            The Practice Number stays the same. The Minimum and Maximum Numbers determine the other number used in addition, subtraction,
+            and multiplication facts. For example, if you picked Addition, the Practice Number is 7,
+            and the range is 3-5, you will practice 7 + 3, 7 + 4, and 7 + 5.  
+            <br><br>
+            For division, the Practice Number is the divisor. The Minimum and Maximum Numbers determine the quotients. For example, if
+            the Practice Number is 7 and the range is 1-3, you will
+            practice 21 ÷ 7, 14 ÷ 7, and 7 ÷ 7.
+        `;
+    }
 }
 
 function shuffleArray(arr) {
@@ -1667,39 +1741,6 @@ function shuffleArray(arr) {
     return copy;
 }
 
-function buildPracticeDeck() {
-    const operation = document.getElementById("practiceOperation").value;
-    const target = parseInt(document.getElementById("practiceTarget").value, 10);
-    const cards = [];
-
-    if (operation === "mixed") {
-        const ops = ["+", "-", "*"];
-        for (const op of ops) {
-            for (let n = 0; n <= 20; n++) {
-                cards.push(makePracticeCard(op, n, target));
-            }
-        }
-        // Mixed division facts use every divisor from 1–12.
-        for (let divisor = 1; divisor <= 12; divisor++) {
-            for (let n = 0; n <= 12; n++) {
-                cards.push({a: n * divisor, b: divisor, operation: "/", answer: n});
-            }
-        }
-    } else {
-        for (let n = 0; n <= 20; n++) {
-            if (operation === "/") {
-                // Classic division family: 0÷target through 12×target÷target.
-                if (target === 0) continue;
-                cards.push({a: n * target, b: target, operation: "/", answer: n});
-            } else {
-                cards.push(makePracticeCard(operation, target, n));
-            }
-        }
-    }
-
-    return cards.filter(card => card && Number.isFinite(card.answer));
-}
-
 function makePracticeCard(operation, first, second) {
     let answer;
     if (operation === "+") answer = first + second;
@@ -1709,12 +1750,53 @@ function makePracticeCard(operation, first, second) {
         if (second === 0 || first % second !== 0) return null;
         answer = first / second;
     }
-    return {a: first, b: second, operation, answer};
+    return { a: first, b: second, operation, answer };
 }
 
 function formatPracticeCard(card) {
-    const symbols = {"+":"+", "-":"−", "*":"×", "/":"÷"};
+    const symbols = { "+": "+", "-": "−", "*": "×", "/": "÷" };
     return `${card.a} ${symbols[card.operation]} ${card.b}`;
+}
+
+function buildPracticeDeck() {
+    const operation = document.getElementById("practiceOperation").value;
+    const target = parseInt(document.getElementById("practiceTarget").value, 10);
+    const secondMin = parseInt(document.getElementById("practiceSecondMin").value, 10);
+    const secondMax = parseInt(document.getElementById("practiceSecondMax").value, 10);
+    const cards = [];
+
+    if (operation === "mixed") {
+        const ops = ["+", "-", "*"];
+        for (const op of ops) {
+            for (let a = secondMin; a <= secondMax; a++) {
+                for (let b = secondMin; b <= secondMax; b++) {
+                    cards.push(makePracticeCard(op, a, b));
+                }
+            }
+        }
+        // Mixed division facts use divisors 1–12 with quotients from secondMin to secondMax.
+        for (let divisor = 1; divisor <= 12; divisor++) {
+            for (let q = secondMin; q <= secondMax; q++) {
+                cards.push({ a: q * divisor, b: divisor, operation: "/", answer: q });
+            }
+        }
+    } else {
+        for (let n = secondMin; n <= secondMax; n++) {
+            if (operation === "/") {
+                if (target === 0) continue;
+                cards.push({
+                    a: n * target,
+                    b: target,
+                    operation: "/",
+                    answer: n
+                });
+            } else {
+                cards.push(makePracticeCard(operation, target, n));
+            }
+        }
+    }
+
+    return cards.filter(card => card && Number.isFinite(card.answer));
 }
 
 function startFlashCardPractice() {
@@ -1725,6 +1807,14 @@ function startFlashCardPractice() {
     if (!practiceStudentName) {
         alert("Please enter the student's name.");
         document.getElementById("practiceStudentName").focus();
+        return;
+    }
+
+    const secondMin = parseInt(document.getElementById("practiceSecondMin").value, 10);
+    const secondMax = parseInt(document.getElementById("practiceSecondMax").value, 10);
+    if (Number.isNaN(secondMin) || Number.isNaN(secondMax) || secondMin > secondMax) {
+        alert("Please make sure the Minimum Number is less than or equal to the Maximum Number.");
+        document.getElementById("practiceSecondMin").focus();
         return;
     }
 
@@ -1764,6 +1854,8 @@ function startFlashCardPractice() {
     document.getElementById("practiceTotalCards").textContent = practiceDeck.length;
     showPracticeCard();
 }
+
+
 
 function showPracticeCard() {
     if (practiceIndex >= practiceDeck.length) {
