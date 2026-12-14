@@ -1,4 +1,4 @@
-`<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -492,7 +492,11 @@
             <option value="5th grade">5th Grade</option>
             <option value="6th grade (Option 1)">6th Grade (1)</option>
             <option value="6th grade (Option 2)">6th Grade (2)</option>
-            <option value="7th grade">7th Grade</option>
+            <option value="7th grade (Option 1)">7th Grade (1)</option>
+            <option value="7th grade (Option 2)">7th Grade (2)</option>
+            <option value="7th grade (Option 3)">7th Grade (3)</option>
+            <option value="7th grade (Option 4)">7th Grade (4)</option>
+            <option value="7th grade (Option 5)">7th Grade (5)</option>
             <option value="8th grade (Option 1)">8th Grade (1)</option>
             <option value="8th grade (Option 2)">8th Grade (2)</option>
             <option value="8th grade (Option 3)">8th Grade (3)</option>
@@ -1090,9 +1094,25 @@ const TEACHERS_BY_GRADE = {
         "Harris - 2",
         "Smith - 2"
     ],
-    "7th grade": [
-        "Franceschelli",
-        "Markulin"
+    "7th grade (Option 1)": [
+        "Franceschelli - 1",
+        "Markulin - 1"
+    ],
+     "7th grade (Option 2)": [
+        "Franceschelli - 2",
+        "Markulin - 2"
+    ],
+    "7th grade (Option 3)": [
+        "Franceschelli - 3",
+        "Markulin - 3"
+    ],
+    "7th grade (Option 4)": [
+        "Franceschelli - 4",
+        "Markulin - 4"
+    ],
+    "7th grade (Option 5)": [
+        "Franceschelli - 5",
+        "Markulin - 5"
     ],
     "8th grade (Option 1)": [
         "Hoover-Tura - 1",
@@ -1132,7 +1152,11 @@ const PERIODS_BY_GRADE = {
     "5th grade": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "6th grade (Option 1)": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "6th grade (Option 2)": ["1", "2", "3", "4", "5", "6", "7", "8"],
-    "7th grade": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "7th grade (Option 1)": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "7th grade (Option 2)": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "7th grade (Option 3)": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "7th grade (Option 4)": ["1", "2", "3", "4", "5", "6", "7", "8"],
+    "7th grade (Option 5)": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "8th grade (Option 1)": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "8th grade (Option 2)": ["1", "2", "3", "4", "5", "6", "7", "8"],
     "8th grade (Option 3)": ["1", "2", "3", "4", "5", "6", "7", "8"],
@@ -1212,7 +1236,11 @@ const GRADE_DEFAULTS = {
     "5th grade":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["addition", "subtraction", "multiplication", "division"] },
     "6th grade (Option 1)":    { questionCount: 40, secondsPerQuestion: 5, answerType: "positive", allowZero: true, operations: ["addition", "subtraction"] },
     "6th grade (Option 2)":    { questionCount: 40, secondsPerQuestion: 5, answerType: "positive", allowZero: true, operations: ["multiplication", "division"] },
-    "7th grade":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["addition", "subtraction", "multiplication", "division"] },
+    "7th grade (Option 1)":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["addition"] },
+    "7th grade (Option 2)":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["subtraction"] },
+    "7th grade (Option 3)":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["multiplication"] },
+    "7th grade (Option 4)":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["division"] },
+    "7th grade (Option 5)":    { questionCount: 40, secondsPerQuestion: 6, answerType: "positive", allowZero: true, operations: ["addition", "subtraction", "multiplication", "division"] }, 
     "8th grade (Option 1)":    { questionCount: 40, secondsPerQuestion: 5, answerType: "positive", allowZero: true, operations: ["multiplication"] },
     "8th grade (Option 2)":    { questionCount: 40, secondsPerQuestion: 5, answerType: "both", allowZero: true, operations: ["multiplication"] },
     "8th grade (Option 3)":    { questionCount: 40, secondsPerQuestion: 5, answerType: "both", allowZero: true, operations: ["addition", "subtraction"] },
@@ -1304,7 +1332,31 @@ const GRADE_OPERATION_RANGES = {
         "*": { min: 0, max: 12 },
         "/": { min: 0, max: 12 }
     },
-    "7th grade": {
+    "7th grade (Option 1)": {
+        "+": { min: 0, max: 12 },
+        "-": { min: 0, max: 12 },
+        "*": { min: 0, max: 12 },
+        "/": { min: 0, max: 12 }
+    },
+  "7th grade (Option 2)": {
+        "+": { min: 0, max: 12 },
+        "-": { min: 0, max: 12 },
+        "*": { min: 0, max: 12 },
+        "/": { min: 0, max: 12 }
+    },
+  "7th grade (Option 3)": {
+        "+": { min: 0, max: 12 },
+        "-": { min: 0, max: 12 },
+        "*": { min: 0, max: 12 },
+        "/": { min: 0, max: 12 }
+    },
+  "7th grade (Option 4)": {
+        "+": { min: 0, max: 12 },
+        "-": { min: 0, max: 12 },
+        "*": { min: 0, max: 12 },
+        "/": { min: 0, max: 12 }
+    },
+  "7th grade (Option 5)": {
         "+": { min: 0, max: 12 },
         "-": { min: 0, max: 12 },
         "*": { min: 0, max: 12 },
